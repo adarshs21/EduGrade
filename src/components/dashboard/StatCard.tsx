@@ -23,7 +23,7 @@ export const StatCard = ({ label, value, icon: Icon, delta, tone = "default", cl
       <div className="flex items-start justify-between">
         <div>
           <p className="text-sm text-muted-foreground font-medium">{label}</p>
-          <p className="mt-2 font-serif text-3xl font-semibold tracking-tight">{value}</p>
+          <p className="mt-2 font-display text-3xl font-semibold tracking-tight">{value}</p>
           {delta && <p className="mt-1 text-xs text-success font-medium">{delta}</p>}
         </div>
         <div className={cn("flex h-11 w-11 items-center justify-center rounded-xl", toneClasses[tone])}>

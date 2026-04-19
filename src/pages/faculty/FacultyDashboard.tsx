@@ -28,7 +28,7 @@ const FacultyDashboard = () => {
         <div className="absolute -right-20 bottom-0 h-32 w-32 rounded-full bg-gold/10" />
         <div className="relative">
           <p className="text-xs uppercase tracking-wider text-primary-foreground/70">Tuesday · Spring Semester</p>
-          <h2 className="mt-2 font-serif text-3xl font-semibold">Welcome, Prof. Iyer</h2>
+          <h2 className="mt-2 font-display text-3xl font-semibold">Welcome, Prof. Iyer</h2>
           <p className="mt-2 text-primary-foreground/80 max-w-xl">
             You have <span className="font-semibold text-gold">3 pending mark entries</span> and{" "}
             <span className="font-semibold text-gold">1 template</span> awaiting review.
@@ -52,7 +52,7 @@ const FacultyDashboard = () => {
       <div>
         <div className="flex items-end justify-between mb-4">
           <div>
-            <h3 className="font-serif text-xl font-semibold">Quick Access</h3>
+            <h3 className="font-display text-xl font-semibold">Quick Access</h3>
             <p className="text-xs text-muted-foreground mt-0.5">Jump straight into your most-used workflows</p>
           </div>
         </div>
@@ -76,7 +76,7 @@ const FacultyDashboard = () => {
       <Card className="p-6 border-border/60">
         <div className="flex items-center justify-between mb-5">
           <div>
-            <h3 className="font-serif text-lg font-semibold">Recent Subjects</h3>
+            <h3 className="font-display text-lg font-semibold">Recent Subjects</h3>
             <p className="text-xs text-muted-foreground">Subjects you're currently teaching</p>
           </div>
           <Button variant="ghost" size="sm" className="text-primary">

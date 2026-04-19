@@ -47,11 +47,11 @@ const Login = () => {
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-foreground/10">
             <GraduationCap className="h-5 w-5" />
           </div>
-          <span className="font-serif text-xl font-semibold">EduMarks</span>
+          <span className="font-display text-xl font-semibold">EduMarks</span>
         </Link>
 
         <div className="relative">
-          <h1 className="font-serif text-4xl xl:text-5xl font-semibold leading-tight">
+          <h1 className="font-display text-4xl xl:text-5xl font-semibold leading-tight">
             Welcome back to your<br />academic command center.
           </h1>
           <p className="mt-5 text-primary-foreground/75 max-w-md leading-relaxed">
@@ -66,7 +66,7 @@ const Login = () => {
               { v: "98%", l: "Uptime" },
             ].map((s) => (
               <div key={s.l} className="rounded-xl border border-primary-foreground/15 bg-primary-foreground/5 p-4">
-                <div className="font-serif text-2xl font-semibold">{s.v}</div>
+                <div className="font-display text-2xl font-semibold">{s.v}</div>
                 <div className="text-xs text-primary-foreground/70 mt-1">{s.l}</div>
               </div>
             ))}
@@ -88,7 +88,7 @@ const Login = () => {
               <Icon className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="font-serif text-2xl font-semibold tracking-tight">{cfg.label} Sign In</h2>
+              <h2 className="font-display text-2xl font-semibold tracking-tight">{cfg.label} Sign In</h2>
               <p className="text-xs text-muted-foreground">{cfg.tagline}</p>
             </div>
           </div>

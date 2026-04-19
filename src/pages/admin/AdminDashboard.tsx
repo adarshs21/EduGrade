@@ -25,7 +25,7 @@ const AdminDashboard = () => {
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="font-serif text-3xl font-semibold tracking-tight">Welcome back, Dr. Sharma</h2>
+          <h2 className="font-display text-3xl font-semibold tracking-tight">Welcome back, Dr. Sharma</h2>
           <p className="text-sm text-muted-foreground mt-1">Here's an overview of institutional performance and activity.</p>
         </div>
         <div className="flex gap-2">
@@ -52,7 +52,7 @@ const AdminDashboard = () => {
         <Card className="lg:col-span-2 p-6 border-border/60">
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h3 className="font-serif text-lg font-semibold">Recent Activity</h3>
+              <h3 className="font-display text-lg font-semibold">Recent Activity</h3>
               <p className="text-xs text-muted-foreground">Latest actions across the institution</p>
             </div>
             <Button variant="ghost" size="sm" className="text-primary">
@@ -78,7 +78,7 @@ const AdminDashboard = () => {
 
         {/* Quick actions */}
         <Card className="p-6 border-border/60 bg-gradient-cream">
-          <h3 className="font-serif text-lg font-semibold">Quick Actions</h3>
+          <h3 className="font-display text-lg font-semibold">Quick Actions</h3>
           <p className="text-xs text-muted-foreground mt-1">Frequently used administrative tasks</p>
           <div className="mt-5 space-y-2.5">
             {[
@@ -108,7 +108,7 @@ const AdminDashboard = () => {
         <Card className="lg:col-span-2 p-6 border-border/60">
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h3 className="font-serif text-lg font-semibold">Subject Report Preview</h3>
+              <h3 className="font-display text-lg font-semibold">Subject Report Preview</h3>
               <p className="text-xs text-muted-foreground">Average performance & pass rate · Sem 5 CSE</p>
             </div>
             <Button variant="ghost" size="sm" className="text-primary">
@@ -146,7 +146,7 @@ const AdminDashboard = () => {
         {/* CO Analysis preview */}
         <Card className="p-6 border-border/60">
           <div className="flex items-center justify-between">
-            <h3 className="font-serif text-lg font-semibold">CO Attainment</h3>
+            <h3 className="font-display text-lg font-semibold">CO Attainment</h3>
             <Target className="h-5 w-5 text-primary" />
           </div>
           <p className="text-xs text-muted-foreground mt-1">Course outcome attainment · Sem 5</p>

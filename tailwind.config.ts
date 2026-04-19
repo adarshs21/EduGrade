@@ -13,7 +13,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ["Inter", "ui-sans-serif", "system-ui"],
-        serif: ["Fraunces", "Playfair Display", "Georgia", "serif"],
+        display: ["Plus Jakarta Sans", "Inter", "ui-sans-serif", "system-ui"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -77,6 +77,7 @@ export default {
         "gradient-primary": "var(--gradient-primary)",
         "gradient-hero": "var(--gradient-hero)",
         "gradient-cream": "var(--gradient-cream)",
+        "gradient-amber": "var(--gradient-amber)",
       },
       boxShadow: {
         sm: "var(--shadow-sm)",
