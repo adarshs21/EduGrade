@@ -54,7 +54,7 @@ const Landing = () => {
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-primary shadow-sm">
               <GraduationCap className="h-5 w-5 text-primary-foreground" />
             </div>
-            <span className="font-serif text-xl font-semibold tracking-tight">EduMarks</span>
+            <span className="font-display text-xl font-semibold tracking-tight">EduMarks</span>
           </Link>
           <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
             <a href="#features" className="hover:text-foreground transition-colors">Features</a>
@@ -76,7 +76,7 @@ const Landing = () => {
               <span className="h-1.5 w-1.5 rounded-full bg-gold" />
               Academic ERP · Edition 2025
             </span>
-            <h1 className="mt-6 font-serif text-4xl md:text-6xl font-semibold leading-[1.05] tracking-tight">
+            <h1 className="mt-6 font-display text-4xl md:text-6xl font-semibold leading-[1.05] tracking-tight">
               Online Marks Entry & Result Management Portal
             </h1>
             <p className="mt-6 text-lg md:text-xl text-primary-foreground/80 max-w-2xl leading-relaxed">
@@ -103,7 +103,7 @@ const Landing = () => {
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                 <Icon className="h-6 w-6" />
               </div>
-              <h3 className="mt-5 font-serif text-2xl font-semibold">{label} Login</h3>
+              <h3 className="mt-5 font-display text-2xl font-semibold">{label} Login</h3>
               <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{desc}</p>
               <Button asChild variant="ghost" className="mt-5 -ml-3 text-primary hover:text-primary">
                 <Link to={to}>Continue <ArrowRight className="ml-1 h-4 w-4" /></Link>
@@ -117,7 +117,7 @@ const Landing = () => {
       <section id="features" className="container py-24 md:py-32">
         <div className="max-w-2xl">
           <span className="text-sm font-medium uppercase tracking-wider text-primary/70">Capabilities</span>
-          <h2 className="mt-3 font-serif text-3xl md:text-4xl font-semibold tracking-tight">
+          <h2 className="mt-3 font-display text-3xl md:text-4xl font-semibold tracking-tight">
             Everything your institution needs in one elegant platform
           </h2>
           <p className="mt-4 text-muted-foreground leading-relaxed">
@@ -145,7 +145,7 @@ const Landing = () => {
           <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary-foreground/5" />
           <div className="absolute -left-10 -bottom-20 h-48 w-48 rounded-full bg-gold/10" />
           <div className="relative max-w-2xl">
-            <h2 className="font-serif text-3xl md:text-4xl font-semibold">Ready to modernize your result management?</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-semibold">Ready to modernize your result management?</h2>
             <p className="mt-3 text-primary-foreground/80">
               Sign in to your role portal and experience a seamless academic workflow.
             </p>
@@ -164,7 +164,7 @@ const Landing = () => {
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-primary">
                 <GraduationCap className="h-5 w-5 text-primary-foreground" />
               </div>
-              <span className="font-serif text-xl font-semibold">EduMarks</span>
+              <span className="font-display text-xl font-semibold">EduMarks</span>
             </Link>
             <p className="mt-4 text-sm text-muted-foreground max-w-sm leading-relaxed">
               An academic ERP for marks entry, result publishing and outcome-based analytics —

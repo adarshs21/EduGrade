@@ -99,7 +99,7 @@ const AppSidebar = ({ role }: { role: Role }) => {
           </div>
           {!collapsed && (
             <div className="min-w-0">
-              <div className="font-serif text-base font-semibold text-sidebar-foreground leading-tight truncate">EduMarks</div>
+              <div className="font-display text-base font-semibold text-sidebar-foreground leading-tight truncate">EduMarks</div>
               <div className="text-[11px] uppercase tracking-wider text-sidebar-foreground/60 truncate">{meta.label}</div>
             </div>
           )}
@@ -159,7 +159,7 @@ const Topbar = ({ role }: { role: Role }) => {
         <SidebarTrigger className="text-muted-foreground" />
         <div className="hidden md:block">
           <div className="text-xs text-muted-foreground">{meta.label}</div>
-          <h1 className="font-serif text-lg font-semibold leading-none mt-0.5">{pageTitle}</h1>
+          <h1 className="font-display text-lg font-semibold leading-none mt-0.5">{pageTitle}</h1>
         </div>
 
         <div className="flex-1 flex justify-end md:justify-center">

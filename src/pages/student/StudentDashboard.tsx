@@ -28,7 +28,7 @@ const StudentDashboard = () => {
         <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-primary/5" />
         <div className="relative">
           <p className="text-xs uppercase tracking-wider text-primary/70">Sem 5 · B.Tech CSE</p>
-          <h2 className="mt-2 font-serif text-3xl font-semibold">Hello, Aarav 👋</h2>
+          <h2 className="mt-2 font-display text-3xl font-semibold">Hello, Aarav 👋</h2>
           <p className="mt-2 text-muted-foreground max-w-xl">
             Your latest semester results are available. You're ranked{" "}
             <span className="font-semibold text-foreground">7th in your class</span> with a CGPA of{" "}
@@ -75,7 +75,7 @@ const StudentDashboard = () => {
         <Card className="lg:col-span-2 p-6 border-border/60">
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h3 className="font-serif text-lg font-semibold">Recent Results</h3>
+              <h3 className="font-display text-lg font-semibold">Recent Results</h3>
               <p className="text-xs text-muted-foreground">Mid-semester performance · Sem 5</p>
             </div>
             <Button variant="ghost" size="sm" className="text-primary">
@@ -111,7 +111,7 @@ const StudentDashboard = () => {
         {/* CO mini chart */}
         <Card className="p-6 border-border/60">
           <div className="flex items-center justify-between">
-            <h3 className="font-serif text-lg font-semibold">My CO Attainment</h3>
+            <h3 className="font-display text-lg font-semibold">My CO Attainment</h3>
             <PieChart className="h-5 w-5 text-primary" />
           </div>
           <p className="text-xs text-muted-foreground mt-1">Course outcome breakdown</p>
@@ -141,7 +141,7 @@ const StudentDashboard = () => {
       <Card className="p-6 border-border/60">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="font-serif text-lg font-semibold">Performance Trend</h3>
+            <h3 className="font-display text-lg font-semibold">Performance Trend</h3>
             <p className="text-xs text-muted-foreground">CGPA progression across semesters</p>
           </div>
           <Badge variant="secondary" className="bg-success/15 text-success">Trending up</Badge>
