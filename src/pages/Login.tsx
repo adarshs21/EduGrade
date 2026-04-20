@@ -1,4 +1,4 @@
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,27 +15,70 @@ const roleConfig: Record<Role, { label: string; icon: typeof UserCog; tagline: s
   student: { label: "Student", icon: Users, tagline: "View results, analytics and CO performance." },
 };
 
+const getRoleFromQuery = (queryRole?: string): Role =>
+  queryRole === "admin" || queryRole === "faculty" || queryRole === "student" ? queryRole : "student";
+
 const Login = () => {
-  const params = useParams<{ role?: string }>();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const initial = (params.role as Role) || "student";
-  const [role, setRole] = useState<Role>(["admin", "faculty", "student"].includes(initial) ? initial : "student");
+  const initial = getRoleFromQuery(searchParams.get("role") ?? undefined);
+  const [role, setRole] = useState<Role>(initial);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const cfg = roleConfig[role];
   const Icon = cfg.icon;
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+
     if (!email || !password) {
       setError("Please enter both email and password.");
       return;
     }
-    // UI-only — navigate to role dashboard
-    navigate(`/${role}`);
+
+    setLoading(true);
+
+    try {
+      const response = await fetch("http://localhost:5000/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.message || data.error || "Login failed. Please try again.");
+        return;
+      }
+
+      if (!data.token || !data.user) {
+        setError("Invalid response from server.");
+        return;
+      }
+
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
+
+      const destination =
+        data.user.role === "admin"
+          ? "/admin/dashboard"
+          : data.user.role === "faculty"
+          ? "/faculty/dashboard"
+          : "/student/dashboard";
+
+      navigate(destination);
+    } catch (error) {
+      setError("Unable to login. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -146,8 +189,8 @@ const Login = () => {
                 {error || "placeholder"}
               </div>
 
-              <Button type="submit" className="w-full" size="lg">
-                Sign In as {cfg.label}
+              <Button type="submit" className="w-full" size="lg" disabled={loading}>
+                {loading ? "Signing In..." : `Sign In as ${cfg.label}`}
               </Button>
             </form>
           </Card>

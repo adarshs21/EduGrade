@@ -12,6 +12,7 @@ import {
   BookOpen,
   Target,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const recentResults = [
   { code: "CS501", name: "Operating Systems", marks: 84, max: 100, grade: "A" },
@@ -21,6 +22,13 @@ const recentResults = [
 ];
 
 const StudentDashboard = () => {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    navigate("/login");
+  };
+
   return (
     <div className="space-y-8">
       {/* Welcome */}
@@ -28,15 +36,18 @@ const StudentDashboard = () => {
         <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-primary/5" />
         <div className="relative">
           <p className="text-xs uppercase tracking-wider text-primary/70">Sem 5 · B.Tech CSE</p>
-          <h2 className="mt-2 font-display text-3xl font-semibold">Hello, Aarav 👋</h2>
+          <h2 className="mt-2 font-display text-3xl font-semibold">Hello, Student 👋</h2>
           <p className="mt-2 text-muted-foreground max-w-xl">
             Your latest semester results are available. You're ranked{" "}
             <span className="font-semibold text-foreground">7th in your class</span> with a CGPA of{" "}
             <span className="font-semibold text-foreground">8.6</span>.
           </p>
-          <div className="mt-6 flex gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <Button size="sm">View Results</Button>
             <Button variant="outline" size="sm">Download Marksheet</Button>
+            <Button variant="ghost" size="sm" onClick={handleLogout} className="text-foreground/80 hover:text-foreground">
+              Logout
+            </Button>
           </div>
         </div>
       </Card>
@@ -52,11 +63,15 @@ const StudentDashboard = () => {
       {/* Quick links */}
       <div className="grid gap-4 sm:grid-cols-3">
         {[
-          { label: "My Results", desc: "View semester-wise results & grades", icon: FileBarChart2 },
-          { label: "Subject Comparison", desc: "Benchmark against peers", icon: BarChart3 },
-          { label: "My CO Analysis", desc: "Outcome-based performance breakdown", icon: PieChart },
-        ].map(({ label, desc, icon: Icon }) => (
-          <Card key={label} className="group p-6 border-border/60 hover:shadow-card hover:border-primary/30 transition-all cursor-pointer">
+  { label: "My Results", path: "/student/results", desc: "View semester-wise results & grades", icon: FileBarChart2 },
+  { label: "Subject Comparison", path: "/student/comparison", desc: "Benchmark against peers", icon: BarChart3 },
+  { label: "My CO Analysis", path: "/student/co-analysis", desc: "Outcome-based performance breakdown", icon: PieChart },
+].map(({ label, desc, icon: Icon, path }) => (
+          <Card
+            key={label}
+            onClick={() => navigate(path)}
+            className="group p-6 border-border/60 hover:shadow-card hover:border-primary/30 transition-all cursor-pointer"
+          >
             <div className="flex items-start justify-between">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                 <Icon className="h-5 w-5" />

@@ -1,67 +1,153 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import Index from "./pages/Index.tsx";
-import NotFound from "./pages/NotFound.tsx";
-import Login from "./pages/Login.tsx";
-import DashboardLayout from "./layouts/DashboardLayout.tsx";
-import AdminDashboard from "./pages/admin/AdminDashboard.tsx";
-import FacultyDashboard from "./pages/faculty/FacultyDashboard.tsx";
-import StudentDashboard from "./pages/student/StudentDashboard.tsx";
-import PlaceholderPage from "./pages/PlaceholderPage.tsx";
+import type { ReactNode } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+import Index from "./pages/Index";
+import Login from "./pages/Login";
+import NotFound from "./pages/NotFound";
 
-const queryClient = new QueryClient();
+// dashboards (create these if not present)
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import FacultyDashboard from "./pages/faculty/FacultyDashboard";
+import StudentDashboard from "./pages/student/StudentDashboard";
+import FacultySubjectStudents from "./pages/faculty/FacultySubjectStudents";
+import FacultyQuestionTemplate from "./pages/faculty/FacultyQuestionTemplate";
+import FacultyMidSemMarks from "./pages/faculty/FacultyMidSemMarks";
+import FacultyOtherMarks from "./pages/faculty/FacultyOtherMarks";
+import StudentResults from "./pages/student/StudentResults";
+import StudentSubjectComparison from "./pages/student/StudentSubjectComparison";
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/login/:role" element={<Login />} />
+type AuthUser = {
+  role: "admin" | "faculty" | "student";
+  [key: string]: unknown;
+};
 
-          {/* Admin */}
-          <Route path="/admin" element={<DashboardLayout role="admin" />}>
-            <Route index element={<AdminDashboard />} />
-            <Route path="branches" element={<PlaceholderPage title="Branches" />} />
-            <Route path="subjects" element={<PlaceholderPage title="Subjects" />} />
-            <Route path="faculty" element={<PlaceholderPage title="Faculty" />} />
-            <Route path="students" element={<PlaceholderPage title="Students" />} />
-            <Route path="assignments" element={<PlaceholderPage title="Assignments" />} />
-            <Route path="reports" element={<PlaceholderPage title="Reports" />} />
-            <Route path="co-analysis" element={<PlaceholderPage title="CO Analysis" />} />
-          </Route>
+const getAuthState = () => {
+  const token = localStorage.getItem("token");
+  const userJson = localStorage.getItem("user");
 
-          {/* Faculty */}
-          <Route path="/faculty" element={<DashboardLayout role="faculty" />}>
-            <Route index element={<FacultyDashboard />} />
-            <Route path="subjects" element={<PlaceholderPage title="My Subjects" />} />
-            <Route path="question-template" element={<PlaceholderPage title="Question Template" />} />
-            <Route path="mid-sem-marks" element={<PlaceholderPage title="Mid Sem Marks" />} />
-            <Route path="other-marks" element={<PlaceholderPage title="Other Marks" />} />
-            <Route path="view-marks" element={<PlaceholderPage title="View Marks" />} />
-          </Route>
+  if (!token || !userJson) {
+    return { token: null, user: null as AuthUser | null };
+  }
 
-          {/* Student */}
-          <Route path="/student" element={<DashboardLayout role="student" />}>
-            <Route index element={<StudentDashboard />} />
-            <Route path="results" element={<PlaceholderPage title="My Results" />} />
-            <Route path="subject-comparison" element={<PlaceholderPage title="Subject Comparison" />} />
-            <Route path="question-marks" element={<PlaceholderPage title="My Question-wise Marks" />} />
-            <Route path="co-analysis" element={<PlaceholderPage title="My CO Analysis" />} />
-            <Route path="co-comparison" element={<PlaceholderPage title="My CO Comparison" />} />
-          </Route>
+  try {
+    const user = JSON.parse(userJson) as AuthUser;
+    if (user && (user.role === "admin" || user.role === "faculty" || user.role === "student")) {
+      return { token, user };
+    }
+  } catch {
+    // ignore invalid stored user
+  }
 
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+  return { token: null, user: null as AuthUser | null };
+};
+
+const getDashboardRoute = (role: string | undefined) => {
+  if (role === "admin") return "/admin/dashboard";
+  if (role === "faculty") return "/faculty/dashboard";
+  if (role === "student") return "/student/dashboard";
+  return "/login";
+};
+
+const ProtectedRoute = ({
+  children,
+  requiredRole,
+}: {
+  children: ReactNode;
+  requiredRole: "admin" | "faculty" | "student";
+}) => {
+  const { token, user } = getAuthState();
+
+  if (!token || !user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (user.role !== requiredRole) {
+    return <Navigate to={getDashboardRoute(user.role)} replace />;
+  }
+
+  return <>{children}</>;
+};
+
+const PublicOnlyRoute = ({ children }: { children: ReactNode }) => {
+  const { token, user } = getAuthState();
+
+  if (token && user) {
+    return <Navigate to={getDashboardRoute(user.role)} replace />;
+  }
+
+  return <>{children}</>;
+};
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Index />} />
+      <Route path="/login" element={<PublicOnlyRoute><Login /></PublicOnlyRoute>} />
+
+      <Route
+        path="/admin/dashboard"
+        element={
+          <ProtectedRoute requiredRole="admin">
+            <AdminDashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/faculty/dashboard"
+        element={
+          <ProtectedRoute requiredRole="faculty">
+            <FacultyDashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/faculty/subjects/:subjectId"
+        element={
+          <ProtectedRoute requiredRole="faculty">
+            <FacultySubjectStudents />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/faculty/subjects/:subjectId/template"
+        element={
+          <ProtectedRoute requiredRole="faculty">
+            <FacultyQuestionTemplate />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/faculty/subjects/:subjectId/midsem"
+        element={
+          <ProtectedRoute requiredRole="faculty">
+            <FacultyMidSemMarks />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/faculty/subjects/:subjectId/other-marks"
+        element={
+          <ProtectedRoute requiredRole="faculty">
+            <FacultyOtherMarks />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/student/dashboard"
+        element={
+          <ProtectedRoute requiredRole="student">
+            <StudentDashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route path="/student/results" element={<StudentResults />} />
+      <Route
+  path="/student/comparison"
+  element={<StudentSubjectComparison />}
+/>
+
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}
 
 export default App;

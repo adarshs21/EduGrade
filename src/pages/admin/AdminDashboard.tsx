@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Users, Briefcase, BookOpen, GitBranch, ArrowRight, Plus, FileBarChart2, Target } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const recentActivity = [
   { who: "Prof. R. Iyer", action: "Published mid-sem marks", subject: "CS501 — Operating Systems", time: "2h ago" },
@@ -20,20 +21,30 @@ const subjectReports = [
 ];
 
 const AdminDashboard = () => {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    navigate("/login");
+  };
+
   return (
     <div className="space-y-8">
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="font-display text-3xl font-semibold tracking-tight">Welcome back, Dr. Sharma</h2>
+          <h2 className="font-display text-3xl font-semibold tracking-tight">Welcome back, Admin</h2>
           <p className="text-sm text-muted-foreground mt-1">Here's an overview of institutional performance and activity.</p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline">
+          <Button variant="outline" onClick={() => navigate("/admin/reports") }>
             <FileBarChart2 className="h-4 w-4" /> Export Report
           </Button>
-          <Button>
+          <Button onClick={() => navigate("/admin/assignments") }>
             <Plus className="h-4 w-4" /> New Assignment
+          </Button>
+          <Button variant="outline" onClick={handleLogout}>
+            Logout
           </Button>
         </div>
       </div>
@@ -55,7 +66,7 @@ const AdminDashboard = () => {
               <h3 className="font-display text-lg font-semibold">Recent Activity</h3>
               <p className="text-xs text-muted-foreground">Latest actions across the institution</p>
             </div>
-            <Button variant="ghost" size="sm" className="text-primary">
+            <Button variant="ghost" size="sm" className="text-primary" onClick={() => navigate("/admin/activity") }>
               View all <ArrowRight className="h-4 w-4" />
             </Button>
           </div>
@@ -82,14 +93,16 @@ const AdminDashboard = () => {
           <p className="text-xs text-muted-foreground mt-1">Frequently used administrative tasks</p>
           <div className="mt-5 space-y-2.5">
             {[
-              { label: "Add new branch", icon: GitBranch },
-              { label: "Onboard faculty", icon: Briefcase },
-              { label: "Create subject", icon: BookOpen },
-              { label: "Publish results", icon: FileBarChart2 },
-              { label: "Run CO analysis", icon: Target },
-            ].map(({ label, icon: Icon }) => (
+              { label: "Add new branch", path: "/admin/branches", icon: GitBranch },
+              { label: "Onboard faculty", path: "/admin/faculty", icon: Briefcase },
+              { label: "Create subject", path: "/admin/subjects", icon: BookOpen },
+              { label: "Publish results", path: "/admin/results", icon: FileBarChart2 },
+              { label: "Run CO analysis", path: "/admin/co-analysis", icon: Target },
+            ].map(({ label, path, icon: Icon }) => (
               <button
                 key={label}
+                type="button"
+                onClick={() => navigate(path)}
                 className="w-full flex items-center justify-between rounded-lg border border-border/60 bg-card px-4 py-3 text-sm hover:border-primary/30 hover:shadow-sm transition-all"
               >
                 <span className="flex items-center gap-2.5">
@@ -111,7 +124,7 @@ const AdminDashboard = () => {
               <h3 className="font-display text-lg font-semibold">Subject Report Preview</h3>
               <p className="text-xs text-muted-foreground">Average performance & pass rate · Sem 5 CSE</p>
             </div>
-            <Button variant="ghost" size="sm" className="text-primary">
+            <Button variant="ghost" size="sm" className="text-primary" onClick={() => navigate("/admin/reports") }>
               Full report <ArrowRight className="h-4 w-4" />
             </Button>
           </div>
@@ -127,7 +140,11 @@ const AdminDashboard = () => {
             </TableHeader>
             <TableBody>
               {subjectReports.map((s) => (
-                <TableRow key={s.code} className="border-border/60">
+                <TableRow
+                  key={s.code}
+                  onClick={() => navigate(`/admin/reports?subject=${encodeURIComponent(s.code)}`)}
+                  className="border-border/60 cursor-pointer"
+                >
                   <TableCell className="font-mono text-xs">{s.code}</TableCell>
                   <TableCell className="font-medium">{s.name}</TableCell>
                   <TableCell className="text-right tabular-nums">{s.avg}</TableCell>
